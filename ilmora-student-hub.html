@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ilmora Student Hub</title>
+<style>
+:root{--blue:#1746a2;--navy:#103579;--pale:#eaf1ff;--ink:#172033;--muted:#5b6475;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial, sans-serif;background:#f5f7fb;color:var(--ink);line-height:1.6}
+header{background:linear-gradient(120deg,var(--navy),#2864c7);color:white;padding:24px 5%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:28px;font-weight:800;letter-spacing:.3px}.brand span{color:#bcd4ff}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-weight:600}
+.hero{text-align:center;padding:55px 18px 45px;background:var(--pale)}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;color:var(--navy);margin:0 0 14px}.hero p{color:var(--muted);font-size:18px;margin:0 auto 24px;max-width:650px}
+.search{width:min(100%,480px);padding:14px 16px;border:1px solid #c8d2e5;border-radius:12px;font-size:16px}
+main{max-width:1050px;margin:auto;padding:28px 18px}.section-title{margin:0 0 8px;color:var(--navy)}.sub{color:var(--muted);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card,.panel{background:white;border:1px solid #e5eaf3;border-radius:16px;padding:22px;box-shadow:0 5px 18px #102b5510}
+.card h3{margin:8px 0;color:var(--navy)}.card p{color:var(--muted);margin:0 0 16px}.emoji{font-size:28px}
+button,.btn{border:0;background:var(--blue);color:white;padding:11px 16px;border-radius:9px;font-weight:700;cursor:pointer;font-size:15px;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--navy)}button.secondary{background:#e7edfa;color:var(--navy)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.controls select{padding:12px;border:1px solid #c8d2e5;border-radius:9px;background:white;font-size:15px}
+#learning{margin-top:26px}.note{background:#f7f9ff;border-left:4px solid var(--blue);padding:16px;border-radius:8px;margin:12px 0}
+.quiz-question{padding:14px 0;border-bottom:1px solid #e8edf5}.quiz-question label{display:block;margin:6px 0;cursor:pointer}
+footer{text-align:center;background:var(--navy);color:#eaf1ff;padding:24px;margin-top:35px}
+.hidden{display:none}.urdu{direction:rtl;text-align:right;font-size:19px}
+@media(max-width:520px){header{padding:18px}nav{gap:12px}.hero{padding:40px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Ilmora <span>Student Hub</span></div>
+  <nav><a href="#home">Home</a><a href="#subjects">Subjects</a><a href="#study">Notes & Test</a><a href="#tips">Study Tips</a></nav>
+</header>
+<section class="hero" id="home">
+  <h1>Learn more. Achieve more.</h1>
+  <p>A friendly learning hub for Class 9 and 10 students. Explore sample notes, practise MCQs, and build your study habits.</p>
+  <input class="search" id="search" type="search" placeholder="Search subjects..." oninput="filterSubjects()" aria-label="Search subjects">
+</section>
+<main>
+  <section id="subjects">
+    <h2 class="section-title">Explore Subjects</h2><p class="sub">Choose a subject to begin learning.</p>
+    <div class="cards" id="subjectCards">
+      <article class="card" data-search="mathematics maths"><div class="emoji">📘</div><h3>Mathematics</h3><p>Review number skills and practise problem solving.</p><button onclick="chooseSubject('math')">Explore</button></article>
+      <article class="card" data-search="physics science"><div class="emoji">🔬</div><h3>Physics</h3><p>Discover matter, energy, motion, and forces.</p><button onclick="chooseSubject('physics')">Explore</button></article>
+      <article class="card" data-search="chemistry science"><div class="emoji">⚗️</div><h3>Chemistry</h3><p>Learn about substances and their properties.</p><button onclick="chooseSubject('chemistry')">Explore</button></article>
+      <article class="card" data-search="biology science"><div class="emoji">🌱</div><h3>Biology</h3><p>Explore living things and how they work.</p><button onclick="chooseSubject('biology')">Explore</button></article>
+      <article class="card" data-search="english grammar language"><div class="emoji">📖</div><h3>English</h3><p>Build grammar, vocabulary, and reading skills.</p><button onclick="chooseSubject('english')">Explore</button></article>
+      <article class="card" data-search="computer html coding"><div class="emoji">💻</div><h3>Computer</h3><p>Start learning web basics and digital skills.</p><a class="btn" href="https://www.w3schools.com/html/" target="_blank" rel="noopener">Learn HTML</a></article>
+    </div>
+  </section>
+
+  <section id="study" style="margin-top:38px">
+    <h2 class="section-title">Notes & Practice Test</h2>
+    <p class="sub">Select a class, subject, and language. The notes and quiz below are starter examples—not official board notes.</p>
+    <div class="panel">
+      <div class="controls">
+        <label>Class <select id="classSelect"><option>9</option><option>10</option></select></label>
+        <label>Subject <select id="subjectSelect"><option value="math">Mathematics</option><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="biology">Biology</option><option value="english">English</option></select></label>
+        <label>Language <select id="languageSelect"><option value="en">English</option><option value="ur">Urdu</option></select></label>
+      </div>
+      <button onclick="showNotes()">Open Notes</button> <button class="secondary" onclick="startQuiz()">Start MCQ Test</button>
+      <div id="learning" aria-live="polite"><div class="note"><strong>Welcome!</strong><p>Select your options and choose Open Notes or Start MCQ Test.</p></div></div>
+    </div>
+  </section>
+
+  <section id="tips" style="margin-top:38px">
+    <h2 class="section-title">Study Tips</h2>
+    <div class="cards">
+      <article class="card"><h3>Plan a little</h3><p>Make a realistic daily study plan and start with one topic.</p></article>
+      <article class="card"><h3>Practise actively</h3><p>Try questions from memory, then check your answers.</p></article>
+      <article class="card"><h3>Take breaks</h3><p>Short breaks can help you stay focused while studying.</p></article>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Ilmora Student Hub · Learning resources for students</footer>
+<script>
+const notes={
+ math:{en:["Mathematics — Starter Notes","Mathematics uses numbers, patterns, and logical reasoning to solve problems.","Example: If 2x + 4 = 10, subtract 4 from both sides: 2x = 6, so x = 3."],ur:["ریاضی — ابتدائی نوٹس","ریاضی میں اعداد، نمونوں اور منطقی سوچ کے ذریعے مسائل حل کیے جاتے ہیں۔","مثال: اگر 2x + 4 = 10 ہو تو دونوں طرف سے 4 منفی کریں: 2x = 6، اس لیے x = 3۔"]},
+ physics:{en:["Physics — Starter Notes","Physics studies matter, energy, motion, and the forces that affect them.","Example: Speed = distance ÷ time. A person travelling 100 metres in 20 seconds has a speed of 5 m/s."],ur:["طبیعیات — ابتدائی نوٹس","طبیعیات مادے، توانائی، حرکت اور ان پر اثر انداز ہونے والی قوتوں کا مطالعہ ہے۔","مثال: رفتار = فاصلہ ÷ وقت۔ 20 سیکنڈ میں 100 میٹر طے کرنے کی رفتار 5 میٹر فی سیکنڈ ہے۔"]},
+ chemistry:{en:["Chemistry — Starter Notes","Chemistry studies substances, their properties, and how they change.","An atom is a basic unit of an element. Atoms can join to form molecules."],ur:["کیمیا — ابتدائی نوٹس","کیمیا مادوں، ان کی خصوصیات اور ان میں ہونے والی تبدیلیوں کا مطالعہ ہے۔","ایٹم کسی عنصر کی بنیادی اکائی ہے۔ ایٹم مل کر سالمات بنا سکتے ہیں۔"]},
+ biology:{en:["Biology — Starter Notes","Biology is the study of living organisms and life processes.","Cells are the basic structural and functional units of living things."],ur:["حیاتیات — ابتدائی نوٹس","حیاتیات جانداروں اور زندگی کے عمل کا مطالعہ ہے۔","خلیے جانداروں کی بنیادی ساختی اور فعلی اکائیاں ہیں۔"]},
+ english:{en:["English — Starter Notes","A sentence usually expresses a complete thought. It commonly has a subject and a verb.","Example: “Students learn.” Students is the subject; learn is the verb."],ur:["انگریزی — ابتدائی نوٹس","جملہ عموماً مکمل خیال ظاہر کرتا ہے۔ اس میں عام طور پر فاعل اور فعل ہوتے ہیں۔","مثال: “Students learn.” یہاں Students فاعل اور learn فعل ہے۔"]}
+};
+const quizzes={
+ math:[["What is 2 + 2?",["3","4","5"],1],["If 2x = 8, what is x?",["2","4","6"],1]],
+ physics:[["What is the SI unit of speed?",["metre","m/s","second"],1],["Speed equals…",["distance ÷ time","time ÷ distance","distance × time"],0]],
+ chemistry:[["What is the basic unit of an element?",["Cell","Atom","Tissue"],1],["Water’s chemical formula is…",["CO₂","H₂O","O₂"],1]],
+ biology:[["What is the basic unit of life?",["Cell","Atom","Organ"],0],["Which is a living organism?",["Rock","Plant","Water"],1]],
+ english:[["Which word is a verb in “Birds fly”?",["Birds","fly","the"],1],["Choose the plural of “child”.",["childs","children","childes"],1]]
+};
+function values(){return {c:document.getElementById('classSelect').value,s:document.getElementById('subjectSelect').value,l:document.getElementById('languageSelect').value}}
+function chooseSubject(s){document.getElementById('subjectSelect').value=s;document.getElementById('study').scrollIntoView({behavior:'smooth'});showNotes()}
+function showNotes(){let v=values(),n=notes[v.s][v.l],box=document.getElementById('learning');box.innerHTML=`<div class="note ${v.l==='ur'?'urdu':''}"><h3>${n[0]} · Class ${v.c}</h3><p>${n[1]}</p><p>${n[2]}</p><small>Sample learning content. Add syllabus-verified chapter notes before publishing as board-specific material.</small></div>`}
+function startQuiz(){let v=values(),qs=quizzes[v.s],box=document.getElementById('learning');box.innerHTML=`<h3>Class ${v.c} · Practice MCQs</h3><form id="quizForm">${qs.map((q,i)=>`<div class="quiz-question"><strong>${i+1}. ${q[0]}</strong>${q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join('')}</div>`).join('')}<br><button type="button" onclick="checkQuiz()">Submit Test</button></form><p id="score"></p>`}
+function checkQuiz(){let v=values(),qs=quizzes[v.s],score=0;qs.forEach((q,i)=>{let a=document.querySelector(`input[name="q${i}"]:checked`);if(a&&+a.value===q[2])score++});document.getElementById('score').innerHTML=`<strong>Your score: ${score} / ${qs.length}</strong>`}
+function filterSubjects(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#subjectCards .card').forEach(c=>c.style.display=c.dataset.search.includes(q)?'':'none')}
+</script>
+</body>
+</html>
